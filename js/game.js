@@ -82,7 +82,7 @@ function openStation(s) {
     save.done[s.id] = true; persist();
     refreshAll();
     const ev = s.evidence, left = NREG - doneCount();
-    const nextMsg = s.final ? '' : (left > 0 ? `<p>${left} more to find. Head for the next red beam.</p>` : `<p><b>All evidence collected.</b> Go back to HQ at the center of the city to solve the case.</p>`);
+    const nextMsg = s.final ? '' : (left > 0 ? `<p>${left} more to find. Head for the next glowing beam.</p>` : `<p><b>All evidence collected.</b> Go back to HQ at the center of the city to solve the case.</p>`);
     showPanel(`${bar(np + 1, true)}<div class="stamp">${s.final ? 'CASE SOLVED' : 'EVIDENCE COLLECTED'}</div><div class="evcard"><h3>${esc(ev.title)}</h3><p>${esc(ev.text)}</p></div>${nextMsg}<button class="act primary big" id="fin">${s.final ? 'See my results →' : 'Back to the city'}</button>`);
     $('#fin').onclick = () => { closeModal(); if (s.final) showWin(); else if (first && allRegDone()) toast('All evidence found. Walk to HQ in the center of the city!'); };
     $('#fin').focus();
@@ -148,7 +148,7 @@ const canvas = $('#view');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias:true });
 renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75));
 const scene = new THREE.Scene();
-const SKY = new THREE.Color('#2b2040');
+const SKY = new THREE.Color('#2a2226');
 scene.background = SKY; scene.fog = new THREE.Fog(SKY, 80, 250);
 scene.add(new THREE.Mesh(new THREE.SphereGeometry(520, 24, 16), new THREE.ShaderMaterial({ side:THREE.BackSide, depthWrite:false, fog:false, uniforms:{}, vertexShader:'varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader:'varying vec3 p;void main(){float h=clamp(normalize(p).y,0.,1.);vec3 hor=vec3(.169,.125,.251),top=vec3(.027,.027,.098);gl_FragColor=vec4(mix(hor,top,pow(h,.55)),1.);}' })));
 const camera = new THREE.PerspectiveCamera(55, 1, .3, 600);
@@ -186,7 +186,7 @@ function facade(tint) {
   for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) {
     const X = x * 64 + 12, Y = y * 64 + 12;
     g.fillStyle = '#2b2d3a'; g.fillRect(X, Y, 40, 36);
-    if (r() < .38) { h.fillStyle = r() < .2 ? '#ff5470' : (r() < .5 ? '#ffe9a8' : '#c8d6ff'); h.fillRect(X, Y, 40, 36); }
+    if (r() < .38) { h.fillStyle = r() < .2 ? '#c07b80' : (r() < .5 ? '#ffe9a8' : '#c8d6ff'); h.fillRect(X, Y, 40, 36); }
   }
   const a = new THREE.CanvasTexture(c), b = new THREE.CanvasTexture(e);
   [a, b].forEach(t => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; });
@@ -203,7 +203,7 @@ function building(cx, cz, w, d, h, tintIdx, bx, bz) {
   faces.forEach(([f, fw]) => { for (let i = f * 4; i < f * 4 + 4; i++) uv.setXY(i, uv.getX(i) * fw / 24, uv.getY(i) * h / 24); });
   const mat = wallMats[tintIdx % wallMats.length];
   const m = new THREE.Mesh(g, [mat, mat, roofMat, roofMat, mat, mat]); m.position.set(cx, h / 2 + .3, cz); scene.add(m);
-  if (h > 24 && R() < .6) { mk(new THREE.CylinderGeometry(.18, .18, 5, 6), basic('#ff3355'), cx + w * .2, h + 2.8, cz, scene); }
+  if (h > 24 && R() < .6) { mk(new THREE.CylinderGeometry(.18, .18, 5, 6), basic('#d48a92'), cx + w * .2, h + 2.8, cz, scene); }
   colliders.push({ x0:cx - w / 2 - .9, x1:cx + w / 2 + .9, z0:cz - d / 2 - .9, z1:cz + d / 2 + .9, b:true });
   bldgs.push({ cx, cz, w, d, h, bx, bz });
   if (h > 18 && R() < .5) { const tk = mk(new THREE.CylinderGeometry(1.6, 1.6, 2.6, 10), lam('#4b4350'), cx - w * .2, h + 1.6, cz + d * .15); mk(new THREE.ConeGeometry(1.8, 1, 10), lam('#2c2833'), cx - w * .2, h + 3.4, cz + d * .15); }
@@ -240,7 +240,7 @@ city();
 
 /* neon shop signs on street-facing walls */
 (function neon() {
-  const names = ['NOODLES', 'CAFE 24', 'PRESS', 'ARCADE', 'PHARMACY', 'RADIO', 'BOOKS', 'TAXI', 'DINER', 'LAUNDRY', 'PIZZA', 'REPAIR'], cols = ['#ff5470', '#4de1ff', '#ffc857', '#9b7bff', '#3ddc97'];
+  const names = ['NOODLES', 'CAFE 24', 'PRESS', 'ARCADE', 'PHARMACY', 'RADIO', 'BOOKS', 'TAXI', 'DINER', 'LAUNDRY', 'PIZZA', 'REPAIR'], cols = ['#c07b80', '#4de1ff', '#ffc857', '#9b7bff', '#3ddc97'];
   const r = rng(99); let n = 0;
   bldgs.filter(b => Math.abs(b.bx) < 90 && Math.abs(b.bz) < 90).forEach(b => {
     if (r() > .55) return;
@@ -290,20 +290,20 @@ const beacons = {};
 function labelSprite(text) {
   const c = document.createElement('canvas'); c.width = 512; c.height = 128; const g = c.getContext('2d');
   g.fillStyle = 'rgba(10,10,14,.9)'; g.beginPath(); g.roundRect ? g.roundRect(4, 20, 504, 88, 44) : g.rect(4, 20, 504, 88); g.fill();
-  g.lineWidth = 4; g.strokeStyle = '#ff5470'; g.stroke();
+  g.lineWidth = 4; g.strokeStyle = '#c07b80'; g.stroke();
   g.fillStyle = '#fff'; g.font = '700 44px Inter, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, 256, 66);
   const t = new THREE.CanvasTexture(c); const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map:t, depthTest:false, transparent:true, fog:false }));
   sp.scale.set(11, 2.75, 1); sp.renderOrder = 10; return sp;
 }
 ST.forEach((s, i) => {
   const grp = new THREE.Group(); grp.position.set(s.x, 0, s.z); scene.add(grp);
-  const col = new THREE.Color('#ff2d55');
+  const col = new THREE.Color('#d48a92');
   const beamMat = new THREE.MeshBasicMaterial({ color:col, transparent:true, opacity:.35, depthWrite:false, blending:THREE.AdditiveBlending, side:THREE.DoubleSide, fog:false });
   const beam = mk(new THREE.CylinderGeometry(2.4, 2.4, 1, 24, 1, true), beamMat, 0, 0, 0, grp);
   const ringMat = new THREE.MeshBasicMaterial({ color:col }); const ring = mk(new THREE.TorusGeometry(4, .22, 8, 40), ringMat, 0, .5, 0, grp); ring.rotation.x = Math.PI / 2;
   const disc = mk(new THREE.CircleGeometry(4, 32), new THREE.MeshBasicMaterial({ color:col, transparent:true, opacity:.18, depthWrite:false }), 0, .42, 0, grp); disc.rotation.x = -Math.PI / 2;
   const kiosk = mk(new THREE.BoxGeometry(1.8, 2.6, 1.2), lam('#20202a'), 0, 1.6, 0, grp);
-  const scr = mk(new THREE.PlaneGeometry(1.3, 1.1), basic('#ff5470'), 0, 2, .62, grp);
+  const scr = mk(new THREE.PlaneGeometry(1.3, 1.1), basic('#c07b80'), 0, 2, .62, grp);
   const lab = labelSprite(s.final ? '★  HQ · Case Board' : `${i + 1} · ${s.name.replace(/^The /, '')}`); lab.position.set(0, 9, 0); grp.add(lab);
   const holo = mk(new THREE.OctahedronGeometry(.9, 0), new THREE.MeshBasicMaterial({ color:col, wireframe:true }), 0, 4.4, 0, grp);
   beacons[s.id] = { grp, beam, beamMat, ringMat, ring, disc, scr, lab, s, holo };
@@ -328,7 +328,7 @@ function styleBeacons(t) {
 /* ---------- traffic ---------- */
 const cars = [];
 (function traffic() {
-  const colsC = ['#c0c4d8', '#ff5470', '#ffc857', '#4de1ff', '#9aa0b8', '#7b5cff'], r = rng(5);
+  const colsC = ['#c0c4d8', '#c07b80', '#ffc857', '#4de1ff', '#9aa0b8', '#7b5cff'], r = rng(5);
   const bodyG = new THREE.BoxGeometry(2, .85, 4.2), cabG = new THREE.BoxGeometry(1.7, .7, 2.1), lightG = new THREE.BoxGeometry(.5, .25, .08);
   const head = basic('#fff2b8'), tail = basic('#ff2d55');
   [-44, 0, 44].forEach(line => [0, 1].forEach(axis => [-1, 1].forEach(dir => {
@@ -382,7 +382,7 @@ function findPath(fx, fz, tx, tz) {
 /* ---------- player ---------- */
 const player = new THREE.Group(); scene.add(player);
 (function buildAgent() {
-  const coat = lam('#23232b'), dark = lam('#0d0d10'), red = basic('#e11d3f'), white = lam('#f2f2f5');
+  const coat = lam('#23232b'), dark = lam('#0d0d10'), red = basic('#a35f6a'), white = lam('#f2f2f5');
   const body = mk(new THREE.CylinderGeometry(.5, .66, 1.45, 10), coat, 0, 1.45, 0, player);
   mk(new THREE.BoxGeometry(.14, .75, .06), red, 0, 1.7, .56, player); mk(new THREE.BoxGeometry(.42, .3, .06), white, 0, 2.02, .45, player);
   mk(new THREE.SphereGeometry(.4, 14, 12), dark, 0, 2.45, 0, player);
@@ -455,7 +455,7 @@ $('#menu').addEventListener('click', e => {
 });
 function caseFile() {
   const got = ST.filter(x => !x.final && save.done[x.id]);
-  showPanel(`<p class="eyebrow">Case file</p><h2 id="m-title">${doneCount()} of ${NREG} pieces of evidence</h2>${got.length ? got.map(x => `<div class="evcard"><h3>${x.evidence.title}</h3><p>${x.evidence.text}</p></div>`).join('') : '<p>Nothing yet. Follow the red beam to your first station.</p>'}<button class="act primary" id="m-close">Back to the city</button>`);
+  showPanel(`<p class="eyebrow">Case file</p><h2 id="m-title">${doneCount()} of ${NREG} pieces of evidence</h2>${got.length ? got.map(x => `<div class="evcard"><h3>${x.evidence.title}</h3><p>${x.evidence.text}</p></div>`).join('') : '<p>Nothing yet. Follow the glowing beam to your first station.</p>'}<button class="act primary" id="m-close">Back to the city</button>`);
   $('#m-close').onclick = closeModal;
 }
 $('#tut-intro').textContent = CASE.intro; if (CASE.key) { $('#case-eyebrow').textContent = CASE.title; const te = $('#text-eyebrow'); if (te) te.textContent = 'Text version · ' + CASE.title; }
