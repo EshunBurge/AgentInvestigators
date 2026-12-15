@@ -6,50 +6,35 @@
 <title>Agent Investigator</title>
 <meta name="description" content="Agent Investigator is a spy-themed academy that teaches students in grades 9 to 12 how to use AI well.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#070506">
+<meta name="theme-color" content="#1a1817">
 <script>if('scrollRestoration' in history)history.scrollRestoration='manual';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=20261120b">
-<link rel="stylesheet" href="css/agent.css?v=20261120b">
+<link rel="stylesheet" href="css/styles.css?v=20261215a">
+<link rel="stylesheet" href="css/agent.css?v=20261215a">
 <meta property="og:title" content="Agent Investigator: learn to use AI like a spy">
 <meta property="og:description" content="Take missions, pass tests and earn certificates while you learn how AI really works.">
 <meta property="og:type" content="website">
 </head>
 <body data-page="home">
 <main>
-  <section class="hero hero2" id="top">
-    <div class="h2-bg" aria-hidden="true"><i class="h2-grid"></i><i class="h2-glow"></i><i class="h2-scan"></i></div>
-    <div class="wrap h2-grid-wrap">
-      <div class="h2-copy">
-        <h1><span class="h2-l1">Think like an agent.</span><span class="h2-l2">Use AI wisely.</span></h1>
-        <p class="h2-sub">A spy-themed academy that teaches students in grades 9 to 12 how to use AI well.</p>
-        <div class="hero-actions">
-          <a class="btn" href="dashboard.html">Start your first mission</a>
-          <a class="btn btn-ghost" href="#how">How it works</a>
+  <section class="sh" id="top" aria-label="Agent Investigator introduction">
+    <div class="sh-stick">
+      <canvas class="sh-canvas" id="shCanvas" aria-hidden="true"></canvas>
+      <div class="sh-vignette" aria-hidden="true"></div>
+      <div class="wrap sh-text">
+        <div class="sh-beat b1" data-in="0" data-out="0.24"><span class="sh-eyebrow">Agent Investigator</span><p class="sh-big">Every case starts<br>with a question.</p></div>
+        <div class="sh-beat b2" data-in="0.30" data-out="0.50"><span class="sh-eyebrow">Rule one</span><p class="sh-big">Trust the evidence,<br>not the hype.</p></div>
+        <div class="sh-beat b3" data-in="0.56" data-out="1.01">
+          <h1 class="sh-title"><span class="l1" data-in="0.56">Think like an agent.</span><span class="l2" data-in="0.70">Use AI wisely.</span></h1>
+          <div class="sh-final" data-in="0.80">
+            <p class="sh-sub">A spy-themed academy that teaches students in grades 9 to 12 how to use AI well.</p>
+            <div class="hero-actions"><a class="btn" href="dashboard.html">Start your first mission</a><a class="btn btn-ghost sh-ghost" href="#how">How it works</a></div>
+          </div>
         </div>
       </div>
-      <div class="h2-art">
-        <svg class="casefile-logo" viewBox="0 0 420 380" role="img" aria-label="Agent Investigator case file logo" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="cfFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a3121f"/><stop offset="1" stop-color="#5c0a12"/></linearGradient>
-            <linearGradient id="cfBack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5c0a12"/><stop offset="1" stop-color="#2a0609"/></linearGradient>
-          </defs>
-          <ellipse cx="210" cy="352" rx="150" ry="12" fill="#000" opacity=".6"/>
-          <path d="M40 70h112l26 30h182v226H40z" fill="url(#cfBack)"/>
-          <rect x="66" y="58" width="270" height="170" rx="6" fill="#d9cfc8" transform="rotate(-5 200 150)"/>
-          <g stroke="#3a2a2c" stroke-width="6" stroke-linecap="round" opacity=".7" transform="rotate(-5 200 150)"><path d="M92 92h120M92 116h190M92 140h160M92 164h190"/></g>
-          <rect x="230" y="72" width="70" height="86" rx="4" fill="#2a1a1c" transform="rotate(-5 200 150)" opacity=".85"/>
-          <path d="M40 126h360v200H40z" fill="url(#cfFront)"/>
-          <path d="M40 126h360" stroke="#ff4d5e" stroke-width="3" opacity=".8"/>
-          <rect x="64" y="150" width="170" height="40" rx="5" fill="#120708" stroke="#ff4d5e" stroke-width="2"/>
-          <text x="149" y="179" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="26" letter-spacing="4" fill="#ffb3ba">CASE FILE</text>
-          <text x="64" y="250" font-family="Anton,Impact,sans-serif" font-size="44" letter-spacing="2" fill="#f5ecea">AGENT</text>
-          <text x="64" y="298" font-family="Anton,Impact,sans-serif" font-size="44" letter-spacing="2" fill="#ff8a95">INVESTIGATOR</text>
-          <g transform="translate(286 218) rotate(-12)"><rect width="112" height="40" rx="5" fill="none" stroke="#ff8a95" stroke-width="3"/><text x="56" y="28" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="20" letter-spacing="3" fill="#ff8a95">TOP SECRET</text></g>
-          <g transform="translate(322 34)"><circle cx="46" cy="46" r="34" fill="#120708" stroke="#d9cfc8" stroke-width="8"/><circle cx="46" cy="46" r="22" fill="#2a0609"/><path d="M34 40a15 15 0 0 1 12-10" stroke="#ff4d5e" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M71 71l28 28" stroke="#d9cfc8" stroke-width="11" stroke-linecap="round"/></g>
-        </svg>
-      </div>
+      <div class="sh-hint" id="shHint" aria-hidden="true"><span>Scroll</span><i></i></div>
+      <div class="sh-progress" aria-hidden="true"><i id="shBar"></i></div>
     </div>
   </section>
 
@@ -136,8 +121,10 @@
     </div>
   </section>
 </main>
-<script src="js/firebase-config.js?v=20261120b"></script>
-<script src="js/ai-backend.js?v=20261120b"></script>
-<script src="js/main.js?v=20261120b"></script>
+<script src="js/firebase-config.js?v=20261215a"></script>
+<script src="js/ai-backend.js?v=20261215a"></script>
+<script src="js/main.js?v=20261215a"></script>
+<script>window.SH_CX=[0.0, 0.0, 0.0, 0.0, 0.0, 0.001, 0.001, 0.003, 0.004, 0.007, 0.011, 0.015, 0.019, 0.023, 0.028, 0.032, 0.037, 0.042, 0.047, 0.051, 0.056, 0.061, 0.068, 0.075, 0.083, 0.091, 0.1, 0.11, 0.12, 0.13, 0.141, 0.151, 0.162, 0.172, 0.182, 0.193, 0.204, 0.215, 0.226, 0.238, 0.249, 0.262, 0.274, 0.286, 0.298, 0.31, 0.322, 0.334, 0.346, 0.358, 0.369, 0.381, 0.393, 0.405, 0.417, 0.429, 0.441, 0.453, 0.464, 0.475, 0.486, 0.496, 0.506, 0.516, 0.526, 0.535, 0.545, 0.554, 0.563, 0.572, 0.582, 0.591, 0.599, 0.607, 0.615, 0.621, 0.627, 0.633, 0.637, 0.641, 0.645, 0.648, 0.65, 0.653, 0.655, 0.658, 0.66, 0.662, 0.663, 0.665, 0.666, 0.666, 0.666, 0.666, 0.665, 0.663, 0.662, 0.66, 0.657, 0.655, 0.652, 0.65, 0.647, 0.644, 0.641, 0.639, 0.637, 0.634, 0.633, 0.631, 0.629, 0.627, 0.626, 0.625, 0.624, 0.623, 0.623, 0.622, 0.622, 0.622, 0.622, 0.623, 0.624, 0.624, 0.625, 0.626, 0.626, 0.627, 0.628, 0.629, 0.629, 0.63, 0.63, 0.631, 0.631, 0.631, 0.63, 0.63, 0.63, 0.63, 0.629, 0.629, 0.629, 0.629, 0.629, 0.629, 0.629, 0.629, 0.63, 0.631, 0.632, 0.633, 0.635, 0.636, 0.637, 0.638, 0.639, 0.64, 0.641, 0.641, 0.641, 0.641, 0.64, 0.64, 0.64, 0.64, 0.64, 0.64, 0.64, 0.64, 0.64, 0.64, 0.64, 0.64, 0.641, 0.641, 0.641, 0.641, 0.641, 0.642, 0.642, 0.642, 0.642, 0.642, 0.642, 0.642, 0.642, 0.642, 0.641, 0.641, 0.641, 0.641];</script>
+<script src="js/hero.js?v=20261215a"></script>
 </body>
 </html>
