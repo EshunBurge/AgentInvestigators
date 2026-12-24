@@ -6,5 +6,9 @@
   "account_id": "610c752cd6c7c8af7a080ae4b6a0771a",
   "compatibility_date": "2026-12-17",
   "workers_dev": true,
+  "routes": [
+    { "pattern": "agentinvestigators.com", "custom_domain": true },
+    { "pattern": "www.agentinvestigators.com", "custom_domain": true }
+  ],
   "assets": { "directory": "." }
 }
