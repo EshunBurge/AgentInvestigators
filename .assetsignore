@@ -1,0 +1,10 @@
+# Only the files allowed below are published to agentinvestigators.com.
+/*
+!/*.html
+!/favicon.svg
+!/css
+!/docs
+!/fonts
+!/img
+!/js
+.DS_Store

@@ -61,7 +61,7 @@
   addEventListener('pagehide', flush);
 
   AQ.whenReady = fn => ready.then(u => {
-    if (!u && !((ls.get('ai_user') || {}).guest) && /(dashboard|lesson|certificate)\.html$/.test(location.pathname)) { location.replace('login.html'); return; }
+    if (!u && !((ls.get('ai_user') || {}).guest) && /(dashboard|lesson|certificate)(\.html)?$/.test(location.pathname)) { location.replace('login.html'); return; }
     fn();
   }, () => fn());
 
